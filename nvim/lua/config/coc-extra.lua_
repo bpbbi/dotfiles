@@ -1,0 +1,15 @@
+vim.lsp.config('rust_analyzer', {
+  cmd = { 'rust-analyzer' },
+  filetypes = { 'rust' },
+  root_markers = { 'Cargo.toml', 'rust-project.json', '.git' },
+  settings = {
+    ["rust-analyzer"] = {
+      cargo = {
+        extraEnv = {
+          CARGO_TARGET_DIR = "/home/qd/.cache/rust-analyzer-target"
+        }
+      }
+    }
+  },
+})
+vim.lsp.enable('rust_analyzer')

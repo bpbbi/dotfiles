@@ -96,30 +96,6 @@ M.init = function()
         command = "call CocActionAsync('showSignatureHelp')",
         desc = "Update signature help on jump placeholder"
     })
-    -- Auto open Outline
-    vim.api.nvim_create_autocmd({"VimEnter", "TabNew", "BufEnter", "BufAdd"}, {
-    pattern = "*",
-    callback = function()
-        if vim.bo.buftype == "" then
-        vim.fn.CocActionAsync('showOutline', 1)
-        end
-    end,
-    })
-
-    -- Auto close Outline if last buffer
-    vim.api.nvim_create_autocmd("BufEnter", {
-    pattern = "*",
-    callback = function()
-        local ft = vim.bo.filetype
-        if ft == "coctree" and vim.fn.winnr('$') == 1 then
-        if vim.fn.tabpagenr('$') ~= 1 then
-            vim.cmd("close")
-        else
-            vim.cmd("bdelete")
-        end
-        end
-    end,
-    })
 
     -- Apply codeAction to the selected region
     -- Example: `<leader>aap` for current paragraph

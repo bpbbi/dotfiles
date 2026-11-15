@@ -7,6 +7,8 @@ vim.opt.expandtab = true
 vim.opt.timeout = false
 vim.opt.ttimeout = true
 vim.opt.list = true
+vim.opt.backup = false
+vim.opt.writebackup = false
 vim.opt.listchars = {
   space = "·",
   tab = "<-",
@@ -14,6 +16,7 @@ vim.opt.listchars = {
   precedes = "<",
 }
 vim.opt.fillchars = {
-  eob = "~",
-  vert = "│",   --⎸
+  -- eob = "~",
+  eob =  "▕",
+  vert = "│",  --⎸
 }

@@ -26,16 +26,16 @@ CONF_KMONAD=~/.config/kmonad/
 DEV_KMONAD=$CUR_DIR/kmonad/config.kbd
 DEV_KMONAD2=$CUR_DIR/kmonad/config2.kbd
 kmonad -d $DEV_KMONAD
-errcode=$? 
-if [ $errcode -eq 0 ]; then 
-  cp $DEV_KMONAD $CONF_KMONAD 
+errcode=$?
+if [ $errcode -eq 0 ]; then
+  cp $DEV_KMONAD $CONF_KMONAD
 else
   echo Checking kmonad config exit with non zero code
 fi
 kmonad -d $DEV_KMONAD2
-errcode=$? 
-if [ $errcode -eq 0 ]; then 
-  cp $DEV_KMONAD2 $CONF_KMONAD 
+errcode=$?
+if [ $errcode -eq 0 ]; then
+  cp $DEV_KMONAD2 $CONF_KMONAD
 else
   echo Checking kmonad2 config exit with non zero code
 fi
@@ -56,14 +56,22 @@ DEV_YAZI_CONFIG=$CUR_DIR/yazi
 rm -rf $YAZI_CONFIG
 cp -r $DEV_YAZI_CONFIG ~/.config/
 
-#sway
-SWAY_CONFIG=~/.config/sway
-mkdir -p $SWAY_CONFIG
+# sway
+SWAY_CONFIG_DIR=~/.config/sway
+mkdir -p $SWAY_CONFIG_DIR
 DEV_SWAY_CONFIG=$CUR_DIR/sway/config
-cp $DEV_SWAY_CONFIG $SWAY_CONFIG
+cp $DEV_SWAY_CONFIG $SWAY_CONFIG_DIR
 
-#hakell
+# hakell
 GHCI_CONFIG=~/.haskeline
 DEV_GHCI_CONFIG=$CUR_DIR/haskell/haskeline
 cp $DEV_GHCI_CONFIG $GHCI_CONFIG
 
+# i3
+I3_CONFIG_DIR=~/.config/i3
+mkdir -p $I3_CONFIG_DIR
+cp $CUR_DIR/i3/config $I3_CONFIG_DIR
+## i3 status
+I3_STATUS_CONFIG_DIR=~/.config/i3status
+mkdir -p $I3_STATUS_CONFIG_DIR
+cp $CUR_DIR/i3/status/config $I3_STATUS_CONFIG_DIR

@@ -1,0 +1,46 @@
+-- if true then return {} end
+local M = {
+  "neoclide/coc.nvim",
+  branch = "release",
+}
+
+M.config = function()
+  -- Having longer updatetime (default is 4000 ms = 4s) leads to noticeable
+  -- delays and poor user experience
+  vim.opt.updatetime = 300
+
+  -- Always show the signcolumn, otherwise it would shift the text each time
+  -- diagnostics appeared/became resolved
+  vim.opt.signcolumn = "yes"
+
+  if false then
+    -- Auto open Outline
+    vim.api.nvim_create_autocmd({"VimEnter", "TabNew", "BufEnter", "BufAdd"}, {
+    pattern = "*",
+    callback = function()
+        if vim.bo.buftype == "" then
+        vim.fn.CocActionAsync('showOutline', 1)
+        end
+    end,
+    })
+
+    -- Auto close Outline if last buffer
+    vim.api.nvim_create_autocmd("BufEnter", {
+    pattern = "*",
+    callback = function()
+        local ft = vim.bo.filetype
+        if ft == "coctree" and vim.fn.winnr('$') == 1 then
+        if vim.fn.tabpagenr('$') ~= 1 then
+            vim.cmd("close")
+        else
+            vim.cmd("bdelete")
+        end
+        end
+    end,
+    })
+  end
+
+  local km = require("config.coc-keymaps")
+  km.init()
+end
+return M
