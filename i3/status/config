@@ -18,6 +18,7 @@ general {
 
 order += "battery 1"
 order += "volume master"
+order += "volume microphone"
 order += "disk /"
 #order += "disk /home"
 #order += "run_watch DHCP"
@@ -29,6 +30,14 @@ order += "cpu_temperature 0"
 order += "cpu_usage 0"
 order += "load"
 order += "tztime local"
+
+volume microphone {
+    format = "%volume"
+    format_muted = ""
+    device = "pipewire"      # or "pipewire", "hw:0"
+    mixer = "Capture"       # This is key, pointing to the microphone capture control
+    mixer_idx = 0
+}
 
 wireless wlp1s0 {
     #format_up = "%quality \"%essid\" %ip"
@@ -67,7 +76,7 @@ run_watch VPN {
 
 tztime local {
     #format = "%a %Y.%m.%e  %H:%M:%S"
-    format = "%Y.%m.%e %H:%M:%S"
+    format = "%Y.%m.%0e %H:%M:%S"
 }
 
 load {
@@ -90,8 +99,8 @@ disk "/" {
 }
 
 volume master {
-    format = "%volume"
-    format_muted = ""
+    format = "󰕾%volume"
+    format_muted = "󰝟%volume"
     device = "default"
     mixer = "Master"
     mixer_idx = 0
